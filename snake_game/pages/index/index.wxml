@@ -1,0 +1,89 @@
+<view class="container">
+  <!-- 开始界面 -->
+  <view class="start-screen" wx:if="{{!gameStarted}}">
+    <view class="title-container">
+      <text class="game-title">🐍 蛇蛇大乱斗 🐍</text>
+      <text class="subtitle">无限生存模式</text>
+    </view>
+    
+    <view class="snake-preview">
+      <view class="preview-snake">
+        <view class="snake-segment head" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></view>
+        <view class="snake-segment body" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></view>
+        <view class="snake-segment body" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></view>
+        <view class="snake-segment body" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></view>
+      </view>
+    </view>
+    
+    <view class="score-display">
+      <text class="label">最高分</text>
+      <text class="value">{{highScore}}</text>
+    </view>
+    
+    <button class="start-btn" bindtap="startGame">
+      <text class="btn-text">🎮 游戏开始</text>
+    </button>
+    
+    <view class="tips">
+      <text class="tip-text">💡 滑动屏幕控制方向，吃到光球变长！</text>
+    </view>
+  </view>
+
+  <!-- 游戏界面 -->
+  <view class="game-screen" wx:if="{{gameStarted}}">
+    <view class="game-header">
+      <view class="score-info">
+        <text class="score-label">得分</text>
+        <text class="score-value">{{score}}</text>
+      </view>
+      <view class="pause-btn" bindtap="togglePause">
+        <text>{{isPaused ? '▶️' : '⏸️'}}</text>
+      </view>
+    </view>
+    
+    <canvas 
+      type="2d" 
+      id="gameCanvas" 
+      class="game-canvas"
+      style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+    ></canvas>
+    
+    <view class="controls-hint" wx:if="{{!isPaused}}">
+      <text>滑动控制方向</text>
+    </view>
+  </view>
+
+  <!-- 游戏结束界面 -->
+  <view class="game-over-screen" wx:if="{{gameOver}}">
+    <view class="over-content">
+      <text class="over-title">😢 游戏结束</text>
+      <view class="final-score">
+        <text class="label">最终得分</text>
+        <text class="value">{{score}}</text>
+      </view>
+      
+      <view class="continue-section" wx:if="{{canContinue}}">
+        <text class="continue-text">观看广告即可复活继续游戏！</text>
+        <button class="continue-btn" bindtap="showAdToContinue">
+          <text class="btn-text">📺 看广告复活</text>
+        </button>
+      </view>
+      
+      <view class="restart-section">
+        <button class="restart-btn" bindtap="restartGame">
+          <text class="btn-text">🔄 重新开始</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 暂停界面 -->
+  <view class="pause-screen" wx:if="{{isPaused && gameStarted && !gameOver}}">
+    <view class="pause-content">
+      <text class="pause-title">⏸️ 游戏暂停</text>
+      <button class="resume-btn" bindtap="togglePause">
+        <text class="btn-text">▶️ 继续游戏</text>
+      </button>
+    </view>
+  </view>
+</view>
