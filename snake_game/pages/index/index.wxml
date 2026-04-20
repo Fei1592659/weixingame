@@ -1,0 +1,103 @@
+<view class="container">
+  <!-- 开始界面 -->
+  <view class="start-screen" wx:if="{{!gameStarted}}">
+    <view class="title-container">
+      <text class="game-title">🐍 蛇蛇大乱斗 🐍</text>
+      <text class="game-subtitle">创意无限模式</text>
+    </view>
+    
+    <view class="snake-preview">
+      <view class="preview-snake">
+        <view class="preview-segment" wx:for="{{5}}" wx:key="index" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></view>
+      </view>
+    </view>
+    
+    <view class="feature-list">
+      <view class="feature-item">✨ 创意渐变蛇身</view>
+      <view class="feature-item">🌟 无限游玩模式</view>
+      <view class="feature-item">🎮 滑动控制方向</view>
+      <view class="feature-item">💫 炫酷粒子效果</view>
+    </view>
+    
+    <button class="start-btn" bindtap="startGame">
+      <text class="btn-text">🎮 游戏开始</text>
+    </button>
+    
+    <view class="tips">
+      <text class="tips-text">💡 提示：上下左右滑动控制蛇的移动方向</text>
+    </view>
+  </view>
+
+  <!-- 游戏界面 -->
+  <view class="game-screen" wx:if="{{gameStarted}}">
+    <view class="game-header">
+      <view class="score-info">
+        <text class="score-label">得分</text>
+        <text class="score-value">{{score}}</text>
+      </view>
+      <view class="high-score-info">
+        <text class="score-label">最高分</text>
+        <text class="score-value">{{highScore}}</text>
+      </view>
+    </view>
+    
+    <view class="game-board-wrapper">
+      <canvas 
+        type="2d" 
+        id="gameCanvas" 
+        class="game-canvas"
+        style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+      ></canvas>
+    </view>
+    
+    <view class="game-controls">
+      <view class="control-hint">
+        <text>👆 滑动控制方向</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 死亡弹窗 -->
+  <view class="modal-overlay" wx:if="{{showGameOver}}">
+    <view class="game-over-modal">
+      <view class="modal-header">
+        <text class="modal-icon">💀</text>
+        <text class="modal-title">游戏结束</text>
+      </view>
+      
+      <view class="modal-content">
+        <view class="final-score">
+          <text class="score-label">最终得分</text>
+          <text class="final-score-value">{{score}}</text>
+        </view>
+        
+        <view class="new-record" wx:if="{{isNewRecord}}">
+          <text class="record-text">🏆 新纪录！</text>
+        </view>
+        
+        <view class="stats">
+          <view class="stat-item">
+            <text class="stat-label">蛇身长度</text>
+            <text class="stat-value">{{snakeLength}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">游戏时间</text>
+            <text class="stat-value">{{gameTime}}s</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-buttons">
+        <button class="continue-btn" bindtap="continueGame">
+          <text class="btn-text">🔄 继续游戏</text>
+        </button>
+        <button class="restart-btn" bindtap="restartGame">
+          <text class="btn-text">🎮 重新开始</text>
+        </button>
+        <button class="follow-btn" bindtap="followOfficialAccount">
+          <text class="btn-text">🎁 关注Fei888888公众号，免费领2次复活机会</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

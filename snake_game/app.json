@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#2c3e50",
+    "navigationBarTitleText": "蛇蛇大乱斗",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1a1a2e"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
